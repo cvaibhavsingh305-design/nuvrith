@@ -1,116 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123c2d">
+  <title>NUVRITH | Grow Beyond Green</title>
+  <meta name="description" content="NUVRITH gardening and landscaping services. Thoughtful green spaces, designed and cared for.">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root{--green:#123c2d;--green2:#1d5b40;--lime:#c8e58b;--cream:#f7f7ef;--ink:#17231c;--muted:#66736a;--line:#e2e8df;--white:#fff;--shadow:0 18px 55px rgba(18,60,45,.10)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.55}
+    a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}button{cursor:pointer}
+    .wrap{width:min(1120px,calc(100% - 40px));margin:auto}.topbar{background:var(--green);color:#eaf4e9;font-size:13px;padding:8px 0}.topbar .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.08em;color:var(--green);font-size:21px}.logo{width:39px;height:39px;border-radius:13px;background:var(--green);display:grid;place-items:center;color:var(--lime);font-size:22px}
+    .links{display:flex;gap:26px;align-items:center;font-size:14px;color:#425247}.links a:hover{color:var(--green2)}.navright{display:flex;gap:10px;align-items:center}
+    .btn{border:0;border-radius:999px;padding:12px 19px;font-weight:700;background:var(--green);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:8px}.btn:hover{background:var(--green2)}.btn.light{background:#edf4e8;color:var(--green)}.btn.outline{background:transparent;color:var(--green);border:1px solid #b9c9bb}.btn.small{padding:9px 14px;font-size:13px}
+    .hero{background:linear-gradient(115deg,#f3f6eb 0%,#edf4e8 55%,#dcebcf 100%);overflow:hidden}.hero-grid{min-height:570px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:35px;padding-top:55px;padding-bottom:55px}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--green2);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.eyebrow:before{content:"";width:24px;height:2px;background:#80a65e}
+    h1{font-size:clamp(42px,6vw,72px);line-height:1.02;letter-spacing:-.055em;color:var(--green);margin:18px 0}.hero p{font-size:17px;color:#526357;max-width:510px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}.hero-note{font-size:12px!important;margin-top:18px;color:#718073!important}
+    .hero-art{position:relative;min-height:410px;border-radius:34px;background:linear-gradient(145deg,#214f3a,#0d3025);box-shadow:var(--shadow);overflow:hidden;display:flex;align-items:end;justify-content:center}
+    .sun{position:absolute;width:220px;height:220px;border-radius:50%;background:#d6e99a;top:42px;right:60px;opacity:.95}.leaf{position:absolute;border-radius:100% 0 100% 0;background:#83ad68;transform:rotate(-30deg)}.leaf.one{width:170px;height:90px;left:45px;top:110px}.leaf.two{width:145px;height:80px;right:40px;top:215px;background:#b1cc78;transform:rotate(25deg)}.leaf.three{width:190px;height:100px;left:120px;top:255px;background:#4f8a5d;transform:rotate(-8deg)}
+    .pot{position:relative;width:175px;height:160px;background:linear-gradient(90deg,#bd8052,#e3b17a,#a96643);clip-path:polygon(8% 0,92% 0,80% 100%,20% 100%);z-index:2;margin-bottom:28px}.stem{position:absolute;bottom:145px;left:50%;width:7px;height:210px;background:#7cac59;border-radius:9px;transform:rotate(5deg);z-index:2}.plantleaf{position:absolute;z-index:3;width:100px;height:52px;border-radius:100% 0 100% 0;background:#a9ca72}.plantleaf.a{bottom:280px;left:calc(50% - 90px);transform:rotate(15deg)}.plantleaf.b{bottom:315px;left:calc(50% - 5px);transform:rotate(-70deg);background:#c4df8a}.plantleaf.c{bottom:235px;left:calc(50% - 5px);transform:rotate(-15deg);background:#6d9d5a}
+    .art-label{position:absolute;left:25px;bottom:22px;color:#eaf4e9;font-size:12px;letter-spacing:.12em;text-transform:uppercase;z-index:4}
+    section{padding:82px 0}.section-head{text-align:center;max-width:680px;margin:0 auto 38px}.section-head h2{font-size:clamp(30px,4vw,43px);line-height:1.12;letter-spacing:-.04em;color:var(--green);margin:12px 0}.section-head p{color:var(--muted);margin:0}
+    .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.service{border:1px solid var(--line);border-radius:20px;padding:25px;background:#fff;transition:.2s}.service:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c5d5c3}.service-icon{width:47px;height:47px;border-radius:15px;background:#edf4e8;display:grid;place-items:center;font-size:23px}.service h3{margin:17px 0 7px;color:var(--green);font-size:18px}.service p{margin:0;color:var(--muted);font-size:14px}
+    .band{background:var(--green);color:#eff7ed}.band-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}.band h2{font-size:clamp(30px,4vw,44px);line-height:1.1;margin:13px 0}.band p{color:#d2e0d3}.points{display:grid;grid-template-columns:1fr 1fr;gap:15px}.point{border:1px solid rgba(255,255,255,.2);border-radius:17px;padding:18px}.point b{display:block;color:var(--lime);font-size:18px}.point span{font-size:13px;color:#d2e0d3}
+    .enquiry-section{background:var(--cream)}.enquiry-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:35px;align-items:start}.enquiry-copy h2{font-size:clamp(32px,4vw,46px);line-height:1.08;color:var(--green);letter-spacing:-.04em}.enquiry-copy p{color:var(--muted)}.contact-points{display:grid;gap:12px;margin-top:25px}.contact-item{display:flex;gap:12px;align-items:center;color:#45574a;font-size:14px}.contact-item i{font-style:normal;width:35px;height:35px;background:#e6efdf;border-radius:12px;display:grid;place-items:center}
+    .panel{background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:0 12px 40px rgba(18,60,45,.06)}.tabs{display:flex;gap:8px;background:#f1f5ee;padding:5px;border-radius:999px;margin-bottom:20px}.tab{flex:1;border:0;border-radius:999px;padding:10px;background:transparent;color:#607064;font-weight:700;font-size:13px}.tab.active{background:#fff;color:var(--green);box-shadow:0 2px 8px #183e2914}
+    .formgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:grid;gap:6px;margin-bottom:13px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:750;color:#405247}.field input,.field textarea,.field select{width:100%;border:1px solid #dce5da;border-radius:12px;padding:12px 13px;background:#fff;outline:none;color:var(--ink)}.field input:focus,.field textarea:focus,.field select:focus{border-color:#6e9a6d;box-shadow:0 0 0 3px #8eb68a26}.field textarea{min-height:105px;resize:vertical}.hint{font-size:12px;color:var(--muted)}.status{margin-top:13px;padding:11px 13px;border-radius:12px;font-size:13px;display:none;white-space:pre-wrap}.status.show{display:block}.status.ok{background:#edf7e9;color:#245c32}.status.err{background:#fff0ed;color:#9b3327}.status.info{background:#eef4f7;color:#31546b}
+    .hidden{display:none!important}.subpanel{border-top:1px solid var(--line);margin-top:22px;padding-top:20px}.subpanel h3{margin:0 0 12px;color:var(--green);font-size:17px}.enquiry-card{border:1px solid var(--line);border-radius:14px;padding:13px;margin-top:10px;font-size:13px}.enquiry-card b{color:var(--green)}.enquiry-card p{margin:5px 0;color:var(--muted)}
+    footer{background:#0d2b21;color:#dce9dd;padding:35px 0}.foot{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}.foot small{color:#a9beb0}.footbrand{font-weight:850;letter-spacing:.12em}
+    .lang{border:1px solid #dce5da;background:#fff;border-radius:999px;padding:8px 10px;color:var(--green);font-size:12px}
+    @media(max-width:850px){.links{display:none}.hero-grid{grid-template-columns:1fr;min-height:0;padding-top:55px}.hero-art{min-height:360px}.service-grid{grid-template-columns:repeat(2,1fr)}.band-grid,.enquiry-layout{grid-template-columns:1fr}.band-grid{gap:25px}}
+    @media(max-width:560px){.wrap{width:min(100% - 28px,1120px)}.topbar .wrap{justify-content:center}.nav{height:66px}.brand{font-size:18px}.navright .btn{display:none}.hero-grid{padding-top:43px;padding-bottom:42px}.hero-art{min-height:300px}.sun{width:160px;height:160px}.service-grid{grid-template-columns:1fr}.points{grid-template-columns:1fr 1fr}section{padding:62px 0}.panel{padding:18px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.tabs{gap:3px}.tab{font-size:11px;padding:9px 5px}}
+  </style>
+</head>
+<body>
+  <div class="topbar"><div class="wrap"><span>Thoughtful gardens. Better living.</span><span>English · हिन्दी · Hinglish</span></div></div>
+  <header><div class="wrap nav">
+    <a class="brand" href="#home"><span class="logo">✳</span> NUVRITH</a>
+    <nav class="links"><a href="#home">Home</a><a href="#services">Services</a><a href="#approach">Our approach</a><a href="#enquiry">Enquiry</a></nav>
+    <div class="navright"><select class="lang" id="language" aria-label="Choose language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="hinglish">Hinglish</option></select><a class="btn small" href="#enquiry">Get in touch</a></div>
+  </div></header>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <main>
+    <section class="hero" id="home"><div class="wrap hero-grid">
+      <div><span class="eyebrow" data-i18n="eyebrow">Gardening & landscaping</span>
+        <h1 data-i18n="heroTitle">Grow a space<br>that feels alive.</h1>
+        <p data-i18n="heroText">From a single balcony to a complete landscape, NUVRITH helps you create greener spaces that are beautiful, practical and easier to care for.</p>
+        <div class="hero-actions"><a class="btn" href="#enquiry" data-i18n="heroBtn">Discuss your garden ↗</a><a class="btn light" href="#services" data-i18n="serviceBtn">Explore services</a></div>
+        <p class="hero-note" data-i18n="heroNote">Your space. Your language. A greener way forward.</p>
+      </div>
+      <div class="hero-art" aria-label="Stylized illustration of a growing plant"><div class="sun"></div><div class="leaf one"></div><div class="leaf two"></div><div class="leaf three"></div><div class="stem"></div><div class="plantleaf a"></div><div class="plantleaf b"></div><div class="plantleaf c"></div><div class="pot"></div><div class="art-label">NUVRITH · GROW BEYOND GREEN</div></div>
+    </div></section>
+
+    <section id="services"><div class="wrap">
+      <div class="section-head"><span class="eyebrow">What we do</span><h2 data-i18n="servicesTitle">Green spaces, thoughtfully done.</h2><p data-i18n="servicesText">Practical solutions for homes, terraces, workplaces and shared outdoor spaces.</p></div>
+      <div class="service-grid">
+        <article class="service"><div class="service-icon">🌿</div><h3>Garden design & planning</h3><p>Space planning, plant selection and practical garden layouts.</p></article>
+        <article class="service"><div class="service-icon">🏡</div><h3>Garden makeover & renovation</h3><p>Refresh tired spaces and bring neglected gardens back to life.</p></article>
+        <article class="service"><div class="service-icon">🪴</div><h3>Indoor & vertical gardens</h3><p>Greener interiors, balcony gardens and vertical green features.</p></article>
+        <article class="service"><div class="service-icon">💧</div><h3>Irrigation solutions</h3><p>Water-wise irrigation planning and garden watering systems.</p></article>
+        <article class="service"><div class="service-icon">🍃</div><h3>Plant health & organic care</h3><p>Plant diagnosis, recovery guidance and ongoing garden care.</p></article>
+        <article class="service"><div class="service-icon">🌼</div><h3>Seasonal & maintenance plans</h3><p>Seasonal planting, vacation care and regular maintenance.</p></article>
+        <article class="service"><div class="service-icon">🎉</div><h3>Event garden decoration</h3><p>Green styling and plant-based decoration for special occasions.</p></article>
+        <article class="service"><div class="service-icon">🏢</div><h3>Society & commercial greens</h3><p>Green-area planning and management for shared properties.</p></article>
+        <article class="service"><div class="service-icon">📋</div><h3>Garden consultation</h3><p>Personalized advice, improvement plans and garden health reports.</p></article>
+      </div>
+    </div></section>
+
+    <section class="band" id="approach"><div class="wrap band-grid">
+      <div><span class="eyebrow" style="color:#c8e58b">The NUVRITH approach</span><h2 data-i18n="approachTitle">More than planting.<br>A better relationship with green.</h2><p data-i18n="approachText">Every space is different. We begin by understanding your needs, your available space and the level of care that works for you—then shape a practical way forward.</p><a class="btn light" href="#enquiry" data-i18n="approachBtn">Start a conversation ↗</a></div>
+      <div class="points"><div class="point"><b>01</b><span>Understand your space</span></div><div class="point"><b>02</b><span>Plan around your needs</span></div><div class="point"><b>03</b><span>Build with care</span></div><div class="point"><b>04</b><span>Support as it grows</span></div></div>
+    </div></section>
+
+    <section class="enquiry-section" id="enquiry"><div class="wrap enquiry-layout">
+      <div class="enquiry-copy"><span class="eyebrow">Let's connect</span><h2 data-i18n="enquiryTitle">Tell us what you'd like to grow.</h2><p data-i18n="enquiryText">Share a little about your space or project. You can contact us as a guest—no account is required—or sign in if you already have a NUVRITH account.</p>
+        <div class="contact-points"><div class="contact-item"><i>🌱</i><span>Home, terrace, indoor & landscape projects</span></div><div class="contact-item"><i>💬</i><span>English, Hindi or Hinglish—your choice</span></div><div class="contact-item"><i>🔐</i><span>Guest enquiry tracking or customer account</span></div></div>
+      </div>
+      <div class="panel">
+        <div class="tabs"><button class="tab active" data-tab="guest">Guest enquiry</button><button class="tab" data-tab="account">Customer login</button><button class="tab" data-tab="track">Track guest enquiry</button></div>
+
+        <div id="guestPanel">
+          <form id="guestForm">
+            <div class="formgrid">
+              <div class="field"><label for="gName">Full name *</label><input id="gName" maxlength="150" required autocomplete="name" placeholder="Your name"></div>
+              <div class="field"><label for="gPhone">Phone number *</label><input id="gPhone" maxlength="30" required autocomplete="tel" placeholder="Your phone number"></div>
+              <div class="field full"><label for="gEmail">Email (optional)</label><input id="gEmail" maxlength="254" type="email" autocomplete="email" placeholder="you@example.com"></div>
+              <div class="field full"><label for="gService">What do you need help with?</label><select id="gService"><option value="">General enquiry</option><option>Garden design & planning</option><option>Garden makeover & renovation</option><option>Indoor & vertical gardens</option><option>Irrigation solutions</option><option>Plant health & organic care</option><option>Seasonal & maintenance plans</option><option>Event garden decoration</option><option>Society & commercial greens</option><option>Garden consultation</option></select><span class="hint">Service selection is recorded in your message; no service ID is assumed.</span></div>
+              <div class="field full"><label for="gMessage">Tell us about your project</label><textarea id="gMessage" maxlength="5000" placeholder="Describe your space, requirements or questions..."></textarea></div>
+            </div>
+            <button class="btn" id="guestSubmit" type="submit">Send enquiry ↗</button><div class="status" id="guestStatus" role="status"></div>
+            <div id="guestTokenResult" class="hidden"></div>
+          </form>
+        </div>
+
+        <div id="accountPanel" class="hidden">
+          <div class="tabs" style="margin-top:0"><button class="tab active" data-authmode="login">Sign in</button><button class="tab" data-authmode="signup">Create account</button></div>
+          <form id="authForm">
+            <div class="field"><label for="authEmail">Email</label><input id="authEmail" type="email" required autocomplete="email" placeholder="you@example.com"></div>
+            <div class="field"><label for="authPassword">Password</label><input id="authPassword" type="password" required minlength="6" autocomplete="current-password" placeholder="At least 6 characters"></div>
+            <button class="btn" id="authSubmit" type="submit">Sign in</button><button class="btn light small hidden" type="button" id="signOut" style="margin-left:7px">Sign out</button>
+            <div class="status" id="authStatus" role="status"></div>
+          </form>
+          <div id="memberArea" class="subpanel hidden"><h3>Your enquiries</h3><button class="btn light small" id="refreshMine" type="button">Refresh enquiries</button><div id="mineList"></div></div>
+          <div id="memberSubmitArea" class="subpanel hidden"><h3>Send a customer enquiry</h3>
+            <form id="memberForm"><div class="formgrid">
+              <div class="field"><label for="mName">Full name *</label><input id="mName" maxlength="150" required></div>
+              <div class="field"><label for="mPhone">Phone number *</label><input id="mPhone" maxlength="30" required></div>
+              <div class="field full"><label for="mMessage">Project details</label><textarea id="mMessage" maxlength="5000"></textarea></div>
+            </div><button class="btn" type="submit" id="memberSubmit">Send enquiry ↗</button><div class="status" id="memberStatus" role="status"></div></form>
+          </div>
+        </div>
+
+        <div id="trackPanel" class="hidden">
+          <p class="hint">Enter the private 64-character access token shown after your guest enquiry was submitted. Keep it safe; it is used to retrieve your enquiry.</p>
+          <form id="trackForm"><div class="field"><label for="trackToken">Guest access token</label><input id="trackToken" required minlength="64" maxlength="64" placeholder="Paste your access token"></div><button class="btn" type="submit">Find my enquiry</button><div class="status" id="trackStatus" role="status"></div><div id="trackResult"></div></form>
+        </div>
+      </div>
+    </div></section>
+  </main>
+
+  <footer><div class="wrap foot"><div><div class="footbrand">NUVRITH</div><small>Grow Beyond Green</small></div><small>© <span id="year"></span> NUVRITH. All rights reserved.</small></div></footer>
 
 <script>
-const SUPABASE_URL = "https://zkmqbelcfqlmitcufyio.supabase.co";
+(() => {
+  const SUPABASE_URL = "https://zkmqbelcfqlmitcufyio.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_3mtbp_6WMGK4VDfctP_GAw_ShT7cUbz";
+  const FUNCTION_NAME = "nuvrith-enquiry";
+  const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  const $ = id => document.getElementById(id);
+  $("year").textContent = new Date().getFullYear();
 
-const SUPABASE_KEY = "sb_publishable_3mtbp_6WMGK4VDfctP_GAw_ShT7cUbz";
-
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
-// Language selection
-const language = document.getElementById("language");
-
-language.addEventListener("change", function () {
-  const selected = this.value;
-
-  document.querySelectorAll("[data-en]").forEach(element => {
-    const translation = element.getAttribute("data-" + selected);
-    if (translation) element.textContent = translation;
-  });
-
-  document.documentElement.lang =
-    selected === "hi" ? "hi" : "en";
-});
-
-// Supabase enquiry submission
-const enquiryForm = document.getElementById("enquiryForm");
-const submitButton = enquiryForm.querySelector('button[type="submit"]');
-const formNote = document.getElementById("formNote");
-
-enquiryForm.addEventListener("submit", async function (event) {
-  event.preventDefault();
-
-  if (!enquiryForm.reportValidity()) return;
-
-  const customerName = document.getElementById("name").value.trim();
-  const phone = document.getElementById("phone").value.trim();
-  const email = document.getElementById("email").value.trim();
-  const service = document.getElementById("service").value;
-  const details = document.getElementById("details").value.trim();
-
-  const message =
-    "Service Required: " + service +
-    "\n\nProject Details: " + (details || "Not provided");
-
-  submitButton.disabled = true;
-  submitButton.textContent = "Submitting...";
-  formNote.textContent = "Connecting securely to NUVRITH...";
-
-  try {
-    const { data, error } =
-      await supabaseClient.functions.invoke("nuvrith-enquiry", {
-        body: {
-          action: "submit",
-          customer_name: customerName,
-          phone: phone,
-          email: email || null,
-          message: message,
-          service_id: null
-        }
-      });
-
-    if (error) {
-      let errorMessage = error.message;
-
-      if (error.context && typeof error.context.json === "function") {
-        try {
-          const responseData = await error.context.json();
-          errorMessage =
-            responseData.error ||
-            responseData.message ||
-            errorMessage;
-        } catch (_) {}
-      }
-
-      throw new Error(errorMessage);
-    }
-
-    if (data && (data.error || data.success === false)) {
-      throw new Error(data.error || data.message || "Enquiry failed");
-    }
-
-    if (!data) {
-      throw new Error("No response received from the server.");
-    }
-
-    if (data.guest_access_token) {
-      sessionStorage.setItem(
-        "nuvrith_guest_access_token",
-        data.guest_access_token
-      );
-    }
-
-    formNote.textContent =
-      "Your enquiry has been submitted successfully. NUVRITH will contact you soon.";
-
-    alert("Thank you! Your NUVRITH enquiry was submitted successfully.");
-
-    enquiryForm.reset();
-
-  } catch (error) {
-    console.error("NUVRITH enquiry error:", error);
-
-    formNote.textContent =
-      "Enquiry could not be submitted: " + error.message;
-
-    alert("Enquiry submission failed. Please try again.");
-  } finally {
-    submitButton.disabled = false;
-    submitButton.textContent = "Submit Enquiry";
+  function showStatus(id, message, kind="info") {
+    const el=$(id); el.textContent=message; el.className="status show "+kind;
   }
-});
-</script>
+  function clearStatus(id){const el=$(id);el.textContent="";el.className="status";}
+  function setBusy(id,busy,label){const b=$(id);if(!b)return;b.disabled=busy;b.textContent=busy?"Please wait…":label;b.style.opacity=busy?".65":"1";}
+  function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+  function fri
